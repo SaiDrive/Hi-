@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Ambassador - AI Content Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Brand Ambassador</h1>
+            <p>AI-Powered Social Media Content Manager</p>
+        </header>
+
+        <main>
+            <!-- Content Generation Section -->
+            <section class="card" id="generate-section">
+                <h2>Generate Content</h2>
+                <form id="generate-form">
+                    <div class="form-group">
+                        <label for="topic">Topic or Theme:</label>
+                        <input type="text" id="topic" name="topic" placeholder="E.g., New product launch, company milestone..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="platform">Platform:</label>
+                        <select id="platform" name="platform">
+                            <option value="twitter">Twitter</option>
+                            <option value="facebook">Facebook</option>
+                            <option value="instagram">Instagram</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Generate with AI</button>
+                </form>
+                <div id="generate-status" class="status-message"></div>
+            </section>
+
+            <!-- Generated Content Preview -->
+            <section class="card" id="preview-section" style="display: none;">
+                <h2>Generated Content</h2>
+                <div id="content-preview">
+                    <div class="preview-text">
+                        <h3>Text:</h3>
+                        <p id="preview-text-content"></p>
+                    </div>
+                    <div class="preview-image">
+                        <h3>Image:</h3>
+                        <img id="preview-image-content" src="" alt="Generated image">
+                    </div>
+                    <div class="preview-actions">
+                        <button onclick="approveContent()" class="btn btn-success">✓ Approve</button>
+                        <button onclick="rejectContent()" class="btn btn-danger">✗ Reject</button>
+                        <button onclick="regenerate()" class="btn btn-secondary">↻ Regenerate</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Schedule Section -->
+            <section class="card" id="schedule-section" style="display: none;">
+                <h2>Schedule Post</h2>
+                <form id="schedule-form">
+                    <div class="form-group">
+                        <label for="scheduled-time">Schedule for:</label>
+                        <input type="datetime-local" id="scheduled-time" name="scheduledTime" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Schedule Post</button>
+                </form>
+                <div id="schedule-status" class="status-message"></div>
+            </section>
+
+            <!-- Pending Content List -->
+            <section class="card">
+                <h2>Pending Content</h2>
+                <button onclick="loadPendingContent()" class="btn btn-secondary">Refresh List</button>
+                <div id="pending-list" class="content-list"></div>
+            </section>
+
+            <!-- Scheduled Posts -->
+            <section class="card">
+                <h2>Scheduled Posts</h2>
+                <button onclick="loadScheduledPosts()" class="btn btn-secondary">Refresh List</button>
+                <div id="scheduled-list" class="content-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
