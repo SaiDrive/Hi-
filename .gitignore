@@ -29,6 +29,7 @@ temp/
 *.json
 !package.json
 !config/*.json
+!.eslintrc.json
 
 # Coverage
 coverage/
